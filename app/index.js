@@ -1,39 +1,59 @@
 
-import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
+import {
+  View,
+  Text,
+  Pressable,
+  StyleSheet,
+} from 'react-native';
 import { useRouter } from 'expo-router';
 
 export default function SignIn() {
   const router = useRouter();
 
+  function selectRole(role) {
+    router.push({
+      pathname: '/login',
+      params: { role: role },
+    });
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Campus Ready</Text>
-      <Text style={styles.subtitle}>Your campus, made easier.</Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Email address"
-        keyboardType="email-address"
-      />
+      <Text style={styles.subtitle}>
+        Your campus, made easier.
+      </Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Password"
-        secureTextEntry
-      />
+      <Text style={styles.heading}>
+        Choose Your Role
+      </Text>
 
       <Pressable
         style={styles.button}
-        onPress={() => router.push('/offices')}
+        onPress={() => selectRole('student')}
       >
-        <Text style={styles.buttonText}>Sign In as Student</Text>
+        <Text style={styles.buttonText}>
+          Sign In as Student
+        </Text>
       </Pressable>
 
       <Pressable
-        style={styles.secondaryButton}
-        onPress={() => router.push('/staff')}
+        style={styles.button}
+        onPress={() => selectRole('staff')}
       >
-        <Text style={styles.secondaryButtonText}>Sign In as Staff</Text>
+        <Text style={styles.buttonText}>
+          Sign In as Staff
+        </Text>
+      </Pressable>
+
+      <Pressable
+        style={styles.button}
+        onPress={() => selectRole('professor')}
+      >
+        <Text style={styles.buttonText}>
+          Sign In as Professor
+        </Text>
       </Pressable>
     </View>
   );
@@ -56,35 +76,26 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#64748B',
     textAlign: 'center',
-    marginBottom: 35,
     marginTop: 8,
+    marginBottom: 45,
   },
-  input: {
-    backgroundColor: '#FFFFFF',
-    padding: 15,
-    borderRadius: 8,
-    marginBottom: 15,
-    borderWidth: 1,
-    borderColor: '#CBD5E1',
+  heading: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#142B4A',
+    textAlign: 'center',
+    marginBottom: 20,
   },
   button: {
     backgroundColor: '#142B4A',
-    padding: 15,
+    padding: 16,
     borderRadius: 8,
     alignItems: 'center',
-    marginTop: 10,
+    marginBottom: 15,
   },
   buttonText: {
     color: '#FFFFFF',
     fontWeight: 'bold',
-  },
-  secondaryButton: {
-    padding: 15,
-    alignItems: 'center',
-    marginTop: 8,
-  },
-  secondaryButtonText: {
-    color: '#245B91',
-    fontWeight: 'bold',
+    fontSize: 16,
   },
 });
