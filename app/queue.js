@@ -1,13 +1,37 @@
 
-import { View, Text, FlatList, Pressable, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import {
+  View,
+  Text,
+  FlatList,
+  Pressable,
+  StyleSheet,
+} from 'react-native';
 
-const students = [
+const initialStudents = [
   { id: '1', token: 'A-012', name: 'Student 1', status: 'Waiting' },
   { id: '2', token: 'A-013', name: 'Student 2', status: 'Waiting' },
   { id: '3', token: 'A-014', name: 'Student 3', status: 'Waiting' },
 ];
 
 export default function QueueManagement() {
+  const [students, setStudents] = useState(initialStudents);
+  const [currentToken, setCurrentToken] = useState('A-011');
+
+  function callNextStudent() {
+    if (students.length === 0) {
+      return;
+    }
+
+    const nextStudent = students[0];
+
+    setCurrentToken(nextStudent.token);
+
+    setStudents((previousStudents) =>
+      previousStudents.slice(1)
+    );
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Queue Management</Text>
@@ -15,7 +39,7 @@ export default function QueueManagement() {
 
       <View style={styles.card}>
         <Text style={styles.label}>Current Token</Text>
-        <Text style={styles.token}>A-011</Text>
+        <Text style={styles.token}>{currentToken}</Text>
         <Text style={styles.status}>Queue is Open</Text>
       </View>
 
@@ -30,13 +54,30 @@ export default function QueueManagement() {
               <Text style={styles.name}>{item.name}</Text>
               <Text style={styles.tokenNumber}>{item.token}</Text>
             </View>
+
             <Text style={styles.status}>{item.status}</Text>
           </View>
         )}
+        ListEmptyComponent={
+          <Text style={styles.emptyText}>
+            No students are waiting.
+          </Text>
+        }
       />
 
-      <Pressable style={styles.button}>
-        <Text style={styles.buttonText}>Call Next Student</Text>
+      <Pressable
+        style={[
+          styles.button,
+          students.length === 0 && styles.disabledButton,
+        ]}
+        onPress={callNextStudent}
+        disabled={students.length === 0}
+      >
+        <Text style={styles.buttonText}>
+          {students.length === 0
+            ? 'No Students Waiting'
+            : 'Call Next Student'}
+        </Text>
       </Pressable>
     </View>
   );
@@ -100,12 +141,20 @@ const styles = StyleSheet.create({
     color: '#64748B',
     marginTop: 4,
   },
+  emptyText: {
+    color: '#64748B',
+    textAlign: 'center',
+    marginTop: 15,
+  },
   button: {
     backgroundColor: '#142B4A',
     padding: 15,
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 15,
+  },
+  disabledButton: {
+    backgroundColor: '#94A3B8',
   },
   buttonText: {
     color: '#FFFFFF',

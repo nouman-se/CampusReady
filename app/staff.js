@@ -1,7 +1,9 @@
 
 import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
 
 export default function StaffDashboard() {
+    const router = useRouter();
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Staff Dashboard</Text>
@@ -18,9 +20,12 @@ export default function StaffDashboard() {
         <Text style={styles.number}>5</Text>
       </View>
 
-      <Pressable style={styles.button}>
-        <Text style={styles.buttonText}>Manage Queue</Text>
-      </Pressable>
+     <Pressable
+      style={styles.button}
+      onPress={() => router.push('/queue')}
+>
+      <Text style={styles.buttonText}>Manage Queue</Text>
+</Pressable>
     </View>
   );
 }

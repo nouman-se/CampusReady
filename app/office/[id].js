@@ -1,6 +1,14 @@
 
-import { View, Text, StyleSheet } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import {
+  View,
+  Text,
+  Pressable,
+  StyleSheet,
+} from 'react-native';
+import {
+  useLocalSearchParams,
+  useRouter,
+} from 'expo-router';
 
 const offices = {
   '1': {
@@ -31,6 +39,8 @@ const offices = {
 
 export default function OfficeDetails() {
   const { id } = useLocalSearchParams();
+  const router = useRouter();
+
   const office = offices[id];
 
   if (!office) {
@@ -48,7 +58,37 @@ export default function OfficeDetails() {
       <Text style={styles.value}>{office.hours}</Text>
 
       <Text style={styles.label}>Current Availability</Text>
-      <Text style={styles.status}>{office.status}</Text>
+
+      <Text
+        style={[
+          styles.status,
+          {
+            color:
+              office.status === 'Available'
+                ? '#16A34A'
+                : office.status === 'Busy'
+                ? '#EA8A18'
+                : '#DC2626',
+          },
+        ]}
+      >
+        {office.status}
+      </Text>
+
+      {office.status === 'Available' && (
+        <Pressable
+          style={styles.button}
+          onPress={() => router.push('/token')}
+        >
+          <Text style={styles.buttonText}>Join Queue</Text>
+        </Pressable>
+      )}
+
+      {office.status !== 'Available' && (
+        <Text style={styles.notice}>
+          Queue joining is currently unavailable for this office.
+        </Text>
+      )}
     </View>
   );
 }
@@ -77,8 +117,23 @@ const styles = StyleSheet.create({
   },
   status: {
     fontSize: 17,
-    color: '#16A34A',
     marginTop: 5,
     fontWeight: 'bold',
+  },
+  button: {
+    backgroundColor: '#142B4A',
+    padding: 15,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginTop: 30,
+  },
+  buttonText: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+  },
+  notice: {
+    color: '#64748B',
+    marginTop: 25,
+    textAlign: 'center',
   },
 });
